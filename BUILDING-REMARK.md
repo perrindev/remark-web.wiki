@@ -1,4 +1,4 @@
-BUILDING REMARK
+## BUILDING REMARK
 
 - requires OSX
 - xcode
@@ -9,14 +9,14 @@ BUILDING REMARK
 - apple developer account
 - xcode cli tools (can be got from developer.apple.com)
 
-1 - install above dependencies
+### 1 - install above dependencies
 
-2 - clone required repositories
+### 2 - clone required repositories
     - https://github.com/perrindev/remark.git
     - https://github.com/perrindev/matrix-react-sdk.git
     - https://github.com/matrix-org/matrix-js-sdk.git
 
-3 - install/link repositories
+### 3 - install/link repositories
     - cd into matrix-js-sdk
     - run `yarn link`
     - run `yarn install`
@@ -32,7 +32,7 @@ BUILDING REMARK
     - run `yarn install`
     - run `cp config.perrin.json config.json`
 
-4 - set up developer credentials
+### 4 - set up developer credentials
     - the password for the apple developer ID must be set up in the keychain
         - open keychain access
         - goto File > New Passwork Item
@@ -46,7 +46,7 @@ BUILDING REMARK
             - click 'add'
             - click 'save changes'
 
-5 - build applicaiton
+### 5 - build applicaiton
     - cd into remark
     - before building, we will want to set the 'NOTARIZE_APPLE_ID' variable (assuming it has not been set globally)
     - run `export NOTARIZE_APPLE_ID=<developer.email>`
