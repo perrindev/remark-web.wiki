@@ -4,7 +4,7 @@ BUILDING REMARK
 - xcode
 - git cli
 - nodejs
-- brew (to isntall yarn)
+- brew (to install yarn)
 - yarn
 - apple developer account
 - xcode cli tools (can be got from developer.apple.com)
