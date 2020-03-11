@@ -30,6 +30,7 @@
     - run `yarn install`
 
     - cd into remark
+    - (optional, not default as of 3/11 - to use spell check build) run `git checkout spellcheck`
     - run `yarn link matrix-js-sdk`
     - run `yarn link matrix-react-sdk`
     - run `yarn install`
