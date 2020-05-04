@@ -31,8 +31,7 @@
 
     - cd into remark
     - (optional, not default as of 3/11 - to use spell check build) run `git checkout spellcheck` then `git pull`
-    - run `yarn link matrix-js-sdk`
-    - run `yarn link matrix-react-sdk`
+    - run `yarn link matrix-js-sdk matrix-react-sdk`
     - run `yarn install`
     - run `cp config.perrin.json config.json`
 
