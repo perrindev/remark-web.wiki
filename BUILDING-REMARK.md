@@ -15,7 +15,8 @@
 ### 1 - install above dependencies
 
 ### 2 - clone required repositories
-    - https://github.com/perrindev/remark.git
+    - https://github.com/perrindev/remark-web.git
+    - https://github.com/perrindev/remark-desktop.git
     - https://github.com/perrindev/matrix-react-sdk.git
     - https://github.com/matrix-org/matrix-js-sdk.git
 
@@ -29,11 +30,15 @@
     - run `yarn link matrix-js-sdk`
     - run `yarn install`
 
-    - cd into remark
-    - (optional, not default as of 3/11 - to use spell check build) run `git checkout spellcheck` then `git pull`
+    - cd into remark-web
     - run `yarn link matrix-js-sdk matrix-react-sdk`
     - run `yarn install`
     - run `cp config.perrin.json config.json`
+    - run `mkdir webapp`
+
+    - cd into remark-desktop
+    - run `yarn install`
+    - run `mklink /d webapp ..\remark-web\webapp`
 
 ### 4 - set up developer credentials (skip to step 5 if not using OSX)
     - the password for the apple developer ID must be set up in the keychain
@@ -50,11 +55,13 @@
             - click 'save changes'
 
 ### 5 - build application
-    - cd into remark
     - (OSX only) before building, we will want to set the 'NOTARIZE_APPLE_ID' variable (assuming it has not been set globally)
     - (OSX only) run `export NOTARIZE_APPLE_ID=<developer.email>`
     - (OSX only) test the variable by running `echo $NOTARIZE_APPLE_ID`, which should print out the developer email you set it to
     - NOTE: as of writing these instructions, the app fails to verify after building. This is normal right now and should not prevent the package from building.
     - NOTE: all packages will be exported to the 'remark/electron_app/dist' folder
-    - to build for windows, run `yarn build:electron:windows`
-    - to build for osx, run `yarn build:electron:macos`
+    - cd into remark-web
+    - run `yarn build` and wait for the process to complete
+    - cd into remark-desktop
+    - run `yarn asar-webapp` and wait for completion
+    - to build, run `yarn build` (`build32`/`build64` for different versions)
